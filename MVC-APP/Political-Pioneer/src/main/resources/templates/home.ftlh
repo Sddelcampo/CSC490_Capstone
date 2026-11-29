@@ -1,7 +1,7 @@
 <#--
  CSC 490: The Political Pioneer
  home.ftlh
- Last updated: November 12, 2026
+ Last updated: November 27, 2026
 
  Description: Landing page. Content changes depending on who is viewing it:
    - Guest (not logged in): description of the app + log in / sign up buttons
@@ -43,7 +43,6 @@
       <h2>Account &amp; Site Info</h2>
       <div class="body">
         <div class="account-block">
-          <div class="avatar-circle">&#128100;</div>
           <div>
             <#if Session.SPRING_SECURITY_CONTEXT??>
               <p class="welcome-text">Welcome, ${name!"User"}</p>
@@ -65,15 +64,10 @@
           <a href="/home" class="active">Home</a>
           <a href="/aboutus">About Us</a>
           <a href="/guide">Guide</a>
-          <a href="/contactdevteam">Report a Concern</a>
         </nav>
         <div class="info-text">
           <p style="margin-top:0;">The Political Pioneer is an independent, nonpartisan platform for
             third-party organizing and voter engagement.</p>
-          <ul>
-            <li><a href="/bugreport">Report a Bug</a> — something broken? tell us</li>
-            <li><a href="/contactdevteam">Contact the Dev Team</a> — feedback &amp; feature requests</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -94,19 +88,15 @@
             <#if isUser!false>
               <a href="/search">Find Parties</a>
             </#if>
-          
 
-             <#if !(isAdmin!false)>
+            <#if !(isAdmin!false) && isUser!false>
                 <a href="/forum">Forum</a>
             </#if>
 
             <#if !(isAdmin!false)>
-  <a href="/resources" >Resources</a>
-</#if>
-           
-
+              <a href="/resources" >Resources</a>
+            </#if>
           
-
             <#if isOwner!false>
               <a href="/createFP">Create Forum Post</a>
               <a href="/partyManage">Manage Party</a>
@@ -163,8 +153,7 @@
                   <a href="/acctlogin" class="btn">Log In</a>
                 </div>
                 <p style="text-align:center; margin-bottom:0;">
-                  Want to know more? <a href="/aboutus">Read About Us</a> or
-                  <a href="/guide">view the Guide</a>.
+                  Want to know more? <a href="/aboutus">Read About Us</a>.
                 </p>
               </div>
             </div>
@@ -205,18 +194,13 @@
 
             <#else>
               <!-- ---- User does NOT belong to a party yet ---- -->
-               <#if !(isAdmin!false)>
+              <#if !(isAdmin!false)>
               <div class="module gold">
                 <h2>You're not part of a party yet</h2>
                 <div class="module-body">
                   <p style="margin-top:0;">Not sure where you fit? Here are two ways to get started:</p>
                   <ul>
                     <li>
-                      
-                           
- 
-    
-
                       <a href="/questionnaire"><b>Take the Political Questionnaire</b></a>
                       — answer a few statements and find your alignment.
                     </li>
@@ -251,26 +235,19 @@
               <div class="module-body">
                 <ul>
                   <li><a href="/resources">Voter Resources</a></li>
-                  <li><a href="/events">Upcoming Events</a></li>
                   <li><a href="/guide">Site Navigation Guide</a></li>
                 </ul>
               </div>
             </div>
 
           </#if>
-
         </div>
-
         <div class="footer">
           The Political Pioneer &mdash; a home for independent political organizing &middot;
-          <a href="/aboutus">About Us</a> &middot; <a href="#">Terms</a> &middot; <a href="/contactdevteam">Contact </a> &middot;<a href="/adminLogin"> Admin Login</a>
+          <a href="/aboutus">About Us</a> &middot; <a href="/adminLogin"> Admin Login</a>
         </div>
-
       </div>
     </div>
-
   </div>
-
 </body>
-
 </html>

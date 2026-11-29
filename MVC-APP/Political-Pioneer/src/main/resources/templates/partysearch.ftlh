@@ -10,36 +10,28 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <title>The Political Pioneer — User Homepage</title>
-  <!-- <link rel="stylesheet" href="styles.css"> -->
-  <!-- <link rel="stylesheet" type="text/css" href="/"> -->
-  <link rel="stylesheet" type="text/css" href="/css/styles.css">
-
-  <!-- <script src="script.js" defer></script> -->
+<meta charset="UTF-8">
+<title>The Political Pioneer — My Account</title>
+<link rel="stylesheet" type="text/css" href="/css/styles.css">
+<script src="/js/search.js" defer></script>
 </head>
-
 <body class="page-dashboard page-portal">
 
-  <!-- Creates a grid class to ensure we can split quadrants for logo, navigation, and the portal -->
   <div class="grid">
 
-    <!-- Top Left Quadrant: Logo Implementation -->
+    <!-- Top Left Quadrant: Logo -->
     <div class="quadrant q-logo">
-      <a href="/home">
-        <!-- The Political Pioneer Logo: Created by Sebastian Del Campo -->
+      <a href="/">
         <img src="images/deSebastian_TPP_Logo.png" alt="The Political Pioneer Logo">
       </a>
     </div>
 
-    <!-- Bottom Left Quadrant: Account, general info, & site navigation links -->
+    <!-- Bottom Left Quadrant: Account, general info, & site navigation -->
     <div class="quadrant q-side">
       <h2>Account &amp; Site Info</h2>
       <div class="body">
         <div class="account-block">
-          <div class="avatar-circle">&#128100;</div>
           <div>
             <#if Session.SPRING_SECURITY_CONTEXT??>
               <p class="welcome-text">Welcome, ${name !"Guest!"}</p>
@@ -47,74 +39,71 @@
               <p class="welcome-text">Welcome, Guest!</p>
             </#if>
             <div class="account-links">
-              <!-- <a href="/acctlogin">Log In</a> Might be useless if we start at the login page-->
-               <#if Session.SPRING_SECURITY_CONTEXT??>
+              <#if Session.SPRING_SECURITY_CONTEXT??>
               <a href="/logout">Log Out</a>
               <a href="/account">My Account</a>
               <#else>
               <a href="/acctlogin">Log In</a>
-              <a href="/signup">Sign Up</a>
+                <a href="/signup">Sign Up</a>
               </#if>
             </div>
           </div>
         </div>
         <nav>
           <a href="/home">Home</a>
-          <a href="/aboutus">About Us</a>
+          <a href="/aboutus" class="active">About Us</a>
           <a href="/guide">Guide</a>
-          <!-- <a href="#">Settings</a> Unsure if settings may be necessary for the project-->
-          <a href="/contactdevteam">Report a Concern</a>
         </nav>
         <div class="info-text">
           <p style="margin-top:0;">The Political Pioneer is an independent, nonpartisan platform for
             third-party organizing and voter engagement.</p>
-          <ul>
-            <li><a href="/bugreport">Report a Bug</a> — something broken? tell us</li>
-            <li><a href="/contactdevteam">Contact the Dev Team</a> — feedback &amp; feature requests</li>
-          </ul>
         </div>
       </div>
     </div>
 
-    <!-- Right Quadrant: The Political Pioneer Portal (TP2 Portal)
-     (largest area — Provides portal navigation and user/party usage) -->
+    <!-- Right Quadrant: main portal content -->
     <div class="quadrant q-portal">
       <div class="body">
 
-        <!--Provides information for navigation within the portal along with a search bar and button-->
         <div class="mastbar">
           <div class="logo">TP2 <span>Portal</span></div>
           <nav class="tabs">
             <a href="/home">Home</a>
-
             <#if Session.SPRING_SECURITY_CONTEXT??>
               <a href="/account">My Account</a>
             </#if>
 
-            <#if isUser!false>
+            <#if !(isAdmin!false)>
               <a href="/search" class="active">Find Parties</a>
             </#if>
-            <a href="/forum">Forum</a>
+
+            <#if !(isAdmin!false)>
+                <a href="/forum">Forum</a>
+            </#if>
+
             <a href="/resources">Resources</a>
 
             <#if isOwner!false>
               <a href="/createFP">Create Forum Post</a>
+            </#if>
+            
+            <#if isOwner!false>
               <a href="/partyManage">Manage Party</a>
             </#if>
-
+            
             <#if isAdmin!false>
               <a href="/admin">Admin Dashboard</a>
               <a href="/createAdmin">Create Admin</a>
             </#if>
-
-            <#if canCreateParty!false>
+            
+            <#if isOwner!false>
               <a href="/createParty">Create Party</a>
             </#if>
           </nav>
         </div>
 
         <!-- Provies a way to navigate within the portal -->
-        <div class="breadcrumb">Search &gt; Directory</div>
+        <div class="breadcrumb">Find Parties</div>
 
         <!-- Ensures that the portal is formatted in a layout where you can read within 3 column blocks -->
         <div class="layout">
@@ -192,17 +181,6 @@
               </div>
             </div>
 
-            <div class="module">
-              <h2>Recently Updated Platforms</h2>
-              <div class="module-body">
-                <ul>
-                  <li><a href="#">Rural Renewal Alliance</a> updated their agriculture policy — 2 hours ago</li>
-                  <li><a href="#">Civic Trust Party</a> added a new resource guide — yesterday</li>
-                  <li><a href="#">Coastal Futures</a> posted an event: town hall, Sept 20 — 2 days ago</li>
-                </ul>
-              </div>
-            </div>
-
             <!-- <div style="text-align:center; margin: 10px 0;">
               <a href="#" class="btn primary">+ Start a New Party Page</a>
               <a href="#" class="btn">Browse All 52 Parties &raquo;</a>
@@ -210,137 +188,17 @@
 
           </div>
 
-          <!-- Right Sidebar -->
-          <div class="col-right">
-            <div class="module">
-              <h2>Resources</h2>
-              <div class="module-body">
-                <ul>
-                  <li><a href="#">Petition builder</a></li>
-                  <li><a href="#">Volunteer matcher</a></li>
-                  <li><a href="#">Fundraising toolkit</a></li>
-                  <li><a href="#">Media kit templates</a></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="module gold">
-              <h2>Collaboration Board</h2>
-              <div class="module-body">
-                <p style="margin-top:0;">Parties looking for partners on shared initiatives:</p>
-                <ul>
-                  <li><a href="#">Water rights coalition (3 parties)</a></li>
-                  <li><a href="#">Small business relief (5 parties)</a></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="ticker">
-              <b>Ticker:</b> New voter guide published &middot; 3 parties merged resources this week
-              &middot; Registration deadline in 12 days
-            </div>
-          </div>
-
         </div>
 
         <div class="footer">
           The Political Pioneer &mdash; a home for independent political organizing &middot;
-          <a href="/aboutus">About Us</a> &middot; <a href="#">Terms</a> &middot; <a href="/contactdevteam">Contact</a>
+          <a href="/aboutus">About Us</a> &middot; <a href="/adminLogin"> Admin Login</a>
         </div>
 
       </div>
     </div>
 
   </div>
-
-  <script>
-    const sortForm = document.getElementById("sort-form");
-    const sortSelect = document.getElementById("sort");
-    const radiusField = document.getElementById("radius-field");
-    const locationStatus = document.getElementById("location-status");
-    const addressSearchForm = document.getElementById("address-search-form");
-    const addressInput = document.getElementById("address");
-    const addressStatus = document.getElementById("address-status");
-
-    sortSelect.addEventListener("change", () => {
-      radiusField.hidden = sortSelect.value !== "location" && sortSelect.value !== "default";
-    });
-
-    addressSearchForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const address = addressInput.value.trim();
-      if (!address) {
-        addressStatus.textContent = "Enter an address to look it up.";
-        return;
-      }
-
-      const submitButton = addressSearchForm.querySelector("button[type='submit']");
-      submitButton.disabled = true;
-      addressStatus.textContent = "Looking up address...";
-
-      try {
-        const geocoderUrl = new URL("https://nominatim.openstreetmap.org/search");
-        geocoderUrl.searchParams.set("format", "jsonv2");
-        geocoderUrl.searchParams.set("limit", "1");
-        geocoderUrl.searchParams.set("q", address);
-
-        const response = await fetch(geocoderUrl, {
-          headers: { "Accept": "application/json" }
-        });
-        if (!response.ok) {
-          throw new Error("The address lookup service returned an error.");
-        }
-
-        const results = await response.json();
-        if (!Array.isArray(results) || results.length === 0) {
-          addressStatus.textContent = "No matching address was found. Try adding a city or region.";
-          return;
-        }
-
-        const latitude = Number(results[0].lat);
-        const longitude = Number(results[0].lon);
-        if (!Number.isFinite(latitude) || !Number.isFinite(longitude)
-            || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
-          throw new Error("The address lookup returned invalid coordinates.");
-        }
-
-        document.getElementById("lng").value = longitude;
-        document.getElementById("lat").value = latitude;
-        sortSelect.value = "location";
-        sortForm.submit();
-      } catch (error) {
-        addressStatus.textContent = error.message || "Address lookup failed. Please try again.";
-      } finally {
-        submitButton.disabled = false;
-      }
-    });
-
-    sortForm.addEventListener("submit", (event) => {
-      if (sortSelect.value === "alignment"
-          || (document.getElementById("lng").value && document.getElementById("lat").value)) {
-        return;
-      }
-
-      event.preventDefault();
-      if (!navigator.geolocation) {
-        locationStatus.textContent = "This browser does not support location access.";
-        return;
-      }
-
-      locationStatus.textContent = "Getting your location...";
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          document.getElementById("lng").value = position.coords.longitude;
-          document.getElementById("lat").value = position.coords.latitude;
-          sortForm.submit();
-        },
-        () => {
-          locationStatus.textContent =
-            "Location access is required for this sort. Check your browser permission and try again.";
-        }
-      );
-    });
-  </script>
 
 </body>
 

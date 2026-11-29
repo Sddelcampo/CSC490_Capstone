@@ -18,7 +18,6 @@
           <h2 class="box-header">Account &amp; Site Info</h2>
 
           <div class="user-row">
-            <img class="user-avatar" src="images/user-avatar.png" alt="" />
             <div>
               <#if Session.SPRING_SECURITY_CONTEXT??>
                 <p class="welcome-text">Welcome, ${name !"Guest!"}</p>
@@ -36,7 +35,6 @@
             <a href="/">Home</a>
             <a href="/about">About Us</a>
             <a href="/guide">Guide</a>
-            <a href="/report">Report a Concern</a>
           </nav>
 
           <div class="side-about">
@@ -44,13 +42,6 @@
               The Political Pioneer is an independent, nonpartisan platform for
               third-party organizing and voter engagement.
             </p>
-            <ul>
-              <li><a href="/bug">Report a Bug</a> — something broken? tell us</li>
-              <li>
-                <a href="/contact">Contact the Dev Team</a> — feedback &amp;
-                feature requests
-              </li>
-            </ul>
           </div>
         </div>
       </aside>
@@ -64,11 +55,9 @@
           <nav class="nav-links">
             <a href="/">Home</a>
             <a href="/account" >My Account</a>
-            <a href="/platforms">Platforms</a>
-            <a href="/parties">Find Parties</a>
             <a href="/resources">Resources</a>
-            <a href="/events">Events</a>
             <#if isOwner!false><a href="/createFP" class="active">Create Forum Post</a></#if>
+            <a href="/partyManage">Manage Party</a>
           </nav>
 
           
