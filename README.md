@@ -1,7 +1,7 @@
 # Political Pioneer
 
 Political Pioneer is a Spring Boot web application that helps voters learn about
-local independent political parties, register their political views, explore voter 
+local independent political parties, register their political views, explore voter
 resources, and participate in community discussions.
 
 The project includes a guided political alignment questionnaire, party exploration tools,
@@ -11,7 +11,6 @@ and voter information pages. It was developed as a senior capstone project.
 ## Demo Video
 
 [![Watch the Political Pioneer demo on YouTube](https://img.youtube.com/vi/wr1__DpHSO8/0.jpg)](https://youtu.be/wr1__DpHSO8)
-
 
 ## Features
 
@@ -65,6 +64,7 @@ and voter information pages. It was developed as a senior capstone project.
 - JTS 1.19
 
 ### APIs
+
 - Nominatim
 - OpenStreetMap
 - Rock the Vote APIs
@@ -156,7 +156,7 @@ Open <http://localhost:8081>.
 
 ## Diagrams
 
-The project documentation includes a use-case diagram and supporting design
+The project documentation includes a use-case diagram, ER diagram, and supporting design
 materials in [Documentation/Diagrams](Documentation/Diagrams).
 
 ## Contributing
