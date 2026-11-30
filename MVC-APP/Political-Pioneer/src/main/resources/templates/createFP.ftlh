@@ -11,7 +11,7 @@
       <!-- ========== LEFT SIDEBAR (same on every page) ========== -->
       <aside class="sidebar">
         <div class="logo-box">
-          <img src="images/deSebastian_TPP_Logo.png" alt="The Political Pioneer" />
+          <img src="/images/deSebastian_TPP_Logo.png" alt="The Political Pioneer" />
         </div>
 
         <div class="account-box">
@@ -67,32 +67,7 @@
           My Account &gt; My Parties &gt; Riverbend Neighbors Party &gt; New Forum Post
         </div>
 
-        <!-- ========== THE THREE COLUMNS ========== -->
         <div class="content">
-          <!-- Left column -->
-          <div class="left-column">
-            <section class="box">
-              <h2 class="box-header">My Parties</h2>
-              <ul class="box-list">
-                <li class="current-item">Riverbend Neighbors Party</li>
-                <li><a href="#">Harborfront Progress Coalition</a></li>
-              </ul>
-              <p class="box-link"><a href="/parties/create">Start a new party page »</a></p>
-            </section>
-
-            <section class="box">
-              <h2 class="box-header">Party Tools</h2>
-              <ul class="box-list">
-                <li><a href="#">Control panel</a></li>
-                <li class="current-item">New forum post</li>
-                <li><a href="#">Publish announcement</a></li>
-                <li><a href="#">Edit party details</a></li>
-                <li><a href="#">View public page</a></li>
-              </ul>
-            </section>
-          </div>
-
-          <!-- Center column: the form -->
           <main class="center-column">
             <section class="box">
               <h1 class="box-header">New Forum Post</h1>
@@ -151,23 +126,7 @@
               </form>
             </section>
 
-            <!-- Recent posts -->
-            <section class="box">
-              <h2 class="box-header">Recent Posts in This Forum</h2>
-              <ul class="box-list">
-                <#list recentPosts as post>
-                  <li><a href="/forum/post/${post.id?c}">${post.title}</a> — ${post.authorName}, ${post.createdAt}</li>
-                <#else>
-                  <li>No posts yet.</li>
-                </#list>
-              </ul>
-              <p class="box-link"><a href="/partyManage">« Back to the control panel</a></p>
-            </section>
           </main>
-
-          <!-- Right column -->
-          <div class="right-column">
-          </div>
         </div>
 
         <footer class="footer">

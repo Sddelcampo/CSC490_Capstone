@@ -43,6 +43,7 @@ public class ForumPostController {
 
     @GetMapping("/forum")
     public String showForum(Model model, Authentication authentication) {
+        AuthenticatedNameModel.addNameIfAuthenticated(model, authentication);
         boolean isOwner = isOwner(authentication);
         User currentUser = getAuthenticatedUser(authentication);
         Optional<Party> ownerParty = isOwner
@@ -58,6 +59,7 @@ public class ForumPostController {
                 .map(post -> toForumListView(post, authentication))
                 .toList();
         addNavigationRoleAttributes(model, authentication);
+        
         model.addAttribute("isOwner", isOwner);
         model.addAttribute("posts", posts);
         model.addAttribute("partyGroups", groupPostsByParty(posts));

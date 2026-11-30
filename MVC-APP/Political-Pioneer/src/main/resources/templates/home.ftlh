@@ -82,33 +82,30 @@
             <a href="/home" class="active">Home</a>
 
             <#if Session.SPRING_SECURITY_CONTEXT??>
-              <a href="/account">My Account</a>
+             <a href="/account">My Account</a>
             </#if>
 
             <#if isUser!false>
-              <a href="/search">Find Parties</a>
+               <a href="/parties">Find Parties</a>
             </#if>
 
-            <#if !(isAdmin!false) && isUser!false>
-                <a href="/forum">Forum</a>
-            </#if>
+              <a href="/resources">Resources</a>
+                <#if !(canCreateParty!false)>
+                    <a href="/createFP">Create Forum Post</a>
+                </#if>
+                <#if !(canCreateParty!false)>
+                     <a href="/partyManage">Manage Party</a>
+                </#if>
 
-            <#if !(isAdmin!false)>
-              <a href="/resources" >Resources</a>
-            </#if>
-          
-            <#if isOwner!false>
-              <a href="/createFP">Create Forum Post</a>
-              <a href="/partyManage">Manage Party</a>
-            </#if>
 
+            <#if canCreateParty!false>
+              <a href="/createParty">Create Party</a> 
+            </#if>
+                  
+                   
             <#if isAdmin!false>
               <a href="/admin">Admin Dashboard</a>
               <a href="/createAdmin">Create Admin</a>
-            </#if>
-
-            <#if canCreateParty!false>
-              <a href="/createParty">Create Party</a>
             </#if>
           </nav>
         </div>
@@ -200,15 +197,19 @@
                 <div class="module-body">
                   <p style="margin-top:0;">Not sure where you fit? Here are two ways to get started:</p>
                   <ul>
+                    <#if isUser!false>
                     <li>
                       <a href="/questionnaire"><b>Take the Political Questionnaire</b></a>
                       — answer a few statements and find your alignment.
                     </li>
+                    </#if>
+                    <#if isUser!false>
                     <li>
                       <a href="/search"><b>Search for a Party</b></a>
                       — browse parties by alignment or by location.
                     </li>
-                    <#if canCreateParty!false>
+                    </#if>
+                    <#if canCreateParty!false && isOwner!false>
                       <li>
                         <a href="/createParty"><b>Start your own Party</b></a>
                         — create a page for your organization.
@@ -217,12 +218,13 @@
                   </ul>
                   <div style="text-align:center; margin: 10px 0;">
 
-                    <#if !(isAdmin!false)>
-         <a href="/questionnaire" class="btn primary">Take the Questionnaire</a>
-
-                    <a href="/search" class="btn">Find a Party &raquo;</a>
+                    <#if !(canCreateParty!false)>
+                      <a href="/questionnaire" class="btn primary">Take the Questionnaire</a>
+                    </#if>
+                    <#if isUser!false>
+                      <a href="/search" class="btn">Find a Party &raquo;</a>
+                    </#if>
                  
-      </#if>
 
                </div>
                 </div>

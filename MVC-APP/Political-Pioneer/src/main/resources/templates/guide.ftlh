@@ -21,7 +21,7 @@
     <!-- Top Left Quadrant: Logo -->
     <div class="quadrant q-logo">
       <a href="/">
-        <img src="images/deSebastian_TPP_Logo.png" alt="The Political Pioneer Logo">
+        <img src="/images/deSebastian_TPP_Logo.png" alt="The Political Pioneer Logo">
       </a>
     </div>
 
@@ -32,7 +32,7 @@
         <div class="account-block">
           <div>
             <#if Session.SPRING_SECURITY_CONTEXT??>
-              <p class="welcome-text">Welcome, ${name !"Guest!"}</p>
+              <p class="welcome-text">Welcome, ${name!"User"}</p>
             <#else>
               <p class="welcome-text">Welcome, Guest!</p>
             </#if>
@@ -71,11 +71,11 @@
               <a href="/account">My Account</a>
             </#if>
 
-            <#if !isUser!false>
+            <#if isUser!false>
               <a href="/search">Find Parties</a>
             </#if>
 
-            <#if !(isAdmin!false) && !isUser!false>
+            <#if !(isAdmin!false) && isUser!false>
                 <a href="/forum">Forum</a>
             </#if>
 

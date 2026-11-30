@@ -69,34 +69,30 @@
           <nav class="tabs">
             <a href="/home">Home</a>
             <#if Session.SPRING_SECURITY_CONTEXT??>
-              <a href="/account" class="active">My Account</a>
+             <a href="/account" class="active">My Account</a>
             </#if>
 
-            <#if !(isAdmin!false)>
-              <a href="/search">Find Parties</a>
+            <#if isUser!false>
+               <a href="/parties">Find Parties</a>
             </#if>
 
-            <#if !(isAdmin!false)>
-                <a href="/forum">Forum</a>
-            </#if>
+              <a href="/resources">Resources</a>
+                <#if !(canCreateParty!false)>
+                    <a href="/createFP">Create Forum Post</a>
+                </#if>
+                <#if !(canCreateParty!false)>
+                     <a href="/partyManage">Manage Party</a>
+                </#if>
 
-            <a href="/resources">Resources</a>
 
-            <#if isOwner!false>
-              <a href="/createFP">Create Forum Post</a>
+            <#if canCreateParty!false>
+              <a href="/createParty">Create Party</a> 
             </#if>
-            
-            <#if isOwner!false>
-              <a href="/partyManage">Manage Party</a>
-            </#if>
-            
+                  
+                   
             <#if isAdmin!false>
               <a href="/admin">Admin Dashboard</a>
               <a href="/createAdmin">Create Admin</a>
-            </#if>
-            
-            <#if isOwner!false>
-              <a href="/createParty">Create Party</a>
             </#if>
           </nav>
         </div>

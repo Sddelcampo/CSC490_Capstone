@@ -60,7 +60,7 @@
          <div class="account-block">
           <div>
             <#if Session.SPRING_SECURITY_CONTEXT??>
-              <p class="welcome-text">Welcome, ${name !"Guest!"}</p>
+              <p class="welcome-text">Welcome, ${name!"User"}</p>
             <#else>
               <p class="welcome-text">Welcome, Guest!</p>
             </#if>
@@ -96,34 +96,30 @@
           <nav class="tabs">
             <a href="/home">Home</a>
             <#if Session.SPRING_SECURITY_CONTEXT??>
-              <a href="/account">My Account</a>
+             <a href="/account">My Account</a>
             </#if>
 
             <#if isUser!false>
-              <a href="/search">Find Parties</a>
+               <a href="/parties">Find Parties</a>
             </#if>
 
-            <#if !(isAdmin!false) && isUser!false>
-                <a href="/forum" class="active">Forum</a>
-            </#if>
+              <a href="/resources">Resources</a>
+                <#if isOwner!false>
+                    <a href="/createFP">Create Forum Post</a>
+                </#if>
+                <#if isOwner!false>
+                     <a href="/partyManage" class="active">Manage Party</a>
+                </#if>
 
-            <a href="/resources">Resources</a>
 
-            <#if isOwner!false>
-              <a href="/createFP">Create Forum Post</a>
+            <#if canCreateParty!false>
+              <a href="/createParty">Create Party</a> 
             </#if>
-            
-            <#if isOwner!false>
-              <a href="/partyManage">Manage Party</a>
-            </#if>
-            
+                  
+                   
             <#if isAdmin!false>
               <a href="/admin">Admin Dashboard</a>
               <a href="/createAdmin">Create Admin</a>
-            </#if>
-            
-            <#if isOwner!false>
-              <a href="/createParty">Create Party</a>
             </#if>
           </nav>
         </div>

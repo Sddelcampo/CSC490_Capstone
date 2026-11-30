@@ -14,14 +14,13 @@
 
         <aside class="sidebar">
             <div class="logo-box">
-                <img src="images/deSebastian_TPP_Logo.png" alt="The Political Pioneer" />
+                <img src="/images/deSebastian_TPP_Logo.png" alt="The Political Pioneer" />
             </div>
 
             <div class="account-box">
                 <h2 class="box-header">Account &amp; Site Info</h2>
 
                 <div class="user-row">
-                    <img class="user-avatar" src="/images/user-avatar.png" alt="" />
                     <div>
                         <#if Session.SPRING_SECURITY_CONTEXT??>
                           <p class="welcome-text">Welcome, ${name !"Guest!"}</p>
@@ -39,7 +38,6 @@
                     <a href="/">Home</a>
                     <a href="/about">About Us</a>
                     <a href="/guide">Guide</a>
-                    <a href="/report">Report a Concern</a>
                 </nav>
 
                 <div class="side-about">
@@ -47,13 +45,6 @@
                         The Political Pioneer is an independent, nonpartisan platform for
                         third-party organizing and voter engagement.
                     </p>
-                    <ul>
-                        <li><a href="/bug">Report a Bug</a> — something broken? tell us</li>
-                        <li>
-                            <a href="/contact">Contact the Dev Team</a> — feedback &amp;
-                            feature requests
-                        </li>
-                    </ul>
                 </div>
             </div>
         </aside>
@@ -70,24 +61,25 @@
              <a href="/account">My Account</a>
             </#if>
 
-                     <#if isUser!false>
+            <#if isUser!false>
                <a href="/parties">Find Parties</a>
             </#if>
+
               <a href="/resources">Resources</a>
-                <a href="/events">Events</a>
-                <#if isOwner!false><a href="/createFP">Create Forum Post</a></#if>
+                <#if isOwner!false>
+                    <a href="/createFP">Create Forum Post</a>
+                </#if>
                 <#if isOwner!false>
                      <a href="/partyManage" class="active">Manage Party</a>
-            </#if>
+                </#if>
 
 
-            <#if isOwner!false>
-              <a href="/createParty">Create Party</a>
-              
+            <#if canCreateParty!false>
+              <a href="/createParty">Create Party</a> 
             </#if>
                   
                    
-                        <#if isAdmin!false>
+            <#if isAdmin!false>
               <a href="/admin">Admin Dashboard</a>
               <a href="/createAdmin">Create Admin</a>
             </#if>
@@ -101,36 +93,7 @@
 
             <div class="content">
 
-                <div class="left-column">
-                    <section class="box">
-                        <h2 class="box-header">My Parties</h2>
-                        <ul class="box-list">
-                            <li class="current-item">Riverbend Neighbors Party</li>
-                            <li><a href="#">Harborfront Progress Coalition</a></li>
-                        </ul>
-                        <p class="box-link"><a href="/parties/create">Start a new party page »</a></p>
-                    </section>
-
-                    <section class="box">
-                        <h2 class="box-header">Party Tools</h2>
-                        <ul class="box-list">
-                            <li class="current-item">Control panel</li>
-                            <li><a href="#">New forum post</a></li>
-                            <li><a href="/createannouncement">Publish announcement</a></li>
-                           
-                        </ul>
-                    </section>
-                </div>
-
-
                 <main class="center-column">
-
-                    <div class="stats-bar">
-                        <span>Members: <strong>22</strong></span>
-                        <span>Forum posts: <strong>8</strong></span>
-                        <span>Announcements: <strong>2</strong></span>
-                    </div>
-
 
                     <section class="box">
                         <h1 class="box-header">Party Control Panel</h1>
@@ -288,40 +251,12 @@
                         </div>
                     </section>
                 </main>
-
-                <!-- Right column -->
-                <div class="right-column">
-                    <section class="box">
-                        <h2 class="box-header">Resources</h2>
-                        <ul class="box-list">
-                            <li><a href="#">Petition builder</a></li>
-                            <li><a href="#">Volunteer matcher</a></li>
-                            <li><a href="#">Fundraising toolkit</a></li>
-                            <li><a href="#">Media kit templates</a></li>
-                        </ul>
-                    </section>
-
-                    <section class="box">
-                        <h2 class="box-header">Collaboration Board</h2>
-                        <p class="box-text">Parties looking for partners on shared initiatives:</p>
-                        <ul class="box-list">
-                            <li><a href="#">Water rights coalition (3 parties)</a></li>
-                            <li><a href="#">Small business relief (5 parties)</a></li>
-                        </ul>
-                    </section>
-
-                    <div class="ticker">
-                        <strong>Ticker:</strong> New voter guide published · 3 parties merged
-                        resources this week · Registration deadline in 12 days
-                    </div>
-                </div>
             </div>
 
-            <footer class="footer">
-                The Political Pioneer — a home for independent political organizing ·
-                <a href="/about">About Us</a> · <a href="/terms">Terms</a> ·
-                <a href="/contact">Contact</a>
-            </footer>
+            <div class="footer">
+        The Political Pioneer &mdash; a home for independent political organizing &middot;
+        <a href="/aboutus">About Us</a> &middot; <a href="/adminLogin"> Admin Login</a>
+      </div>
         </div>
     </div>
 </body>

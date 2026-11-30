@@ -18,11 +18,6 @@
     <div class="account-box">
       <h2 class="box-header">Account &amp; Site Info</h2>
       <div class="user-row">
-        <svg class="user-avatar" viewBox="0 0 46 46" aria-hidden="true">
-          <circle cx="23" cy="23" r="21.5" fill="#ffffff" stroke="#4a7cc0" stroke-width="2"></circle>
-          <circle cx="23" cy="18" r="6.5" fill="#5f7d9e"></circle>
-          <path d="M11 35c1.5-6.5 6.5-10 12-10s10.5 3.5 12 10z" fill="#5f7d9e"></path>
-        </svg>
         <div>
           <p class="welcome-text">Welcome, Admin!</p>
           <div class="user-links">
@@ -55,21 +50,14 @@
       
 
       <#if !(isAdmin!false)>
-      <a href="/resources" class="active">Resources</a>
+      <a href="/resources">Resources</a>
       </#if>
                 
-       
-   
-        <a href="/events">Events</a>
         <a href="/admin" class="active" aria-current="page">Admin Dashboard</a>
         <a href="/createAdmin" aria-current="page">Create Admin</a>
 
 
       </nav>
-      <form class="search-form" action="/search" method="get" role="search">
-        <input type="search" name="q" placeholder="Search parties, platforms, events" aria-label="Search parties, platforms, events">
-        <button type="submit">Search</button>
-      </form>
     </header>
 
     <div class="breadcrumb"><a href="/">Home</a> &gt; <a href="/admin">Admin</a> &gt; Users &amp; Owners</div>

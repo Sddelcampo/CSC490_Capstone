@@ -58,7 +58,7 @@
                 <nav class="nav-links">
                     <a href="/home">Home</a>
                     <a href="/account">My Account</a>
-                    <a href="/parties" class="active">Find Parties</a>
+                    <a href="/search" class="active">Find Parties</a>
                     <a href="/forum">Forum</a>
                     <a href="/resources">Resources</a>
                     <#if isOwner!false><a href="/createFP">Create Forum Post</a></#if>
@@ -85,9 +85,6 @@
                         <div class="party-header">
                             <div class="color-square-large"></div>
                             <div>
-
-
-
                                 <p class="party-name-large">${party.partyName!"No Name"}</p>
                                 <p class="meta-text">Status: ${party.status!"N/A"} · Party owner: ${lastName!"N/A"}</p>
                                 <p class="party-description">

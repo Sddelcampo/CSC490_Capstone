@@ -71,7 +71,9 @@ public class AppController {
     // }
 
     @GetMapping("/createAdmin")
-    public Object adminSignUpPage(Model model) {
+    public Object adminSignUpPage(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
+        AuthenticatedNameModel.addNameIfAuthenticated(model, authentication);
         return "createAdmin";
     }
 
@@ -83,22 +85,29 @@ public class AppController {
     }
 
     @GetMapping("/acctlogin")
-    public Object showAcctloginPage(Model model) {
+    public Object showAcctloginPage(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
+        AuthenticatedNameModel.addNameIfAuthenticated(model, authentication);
         return "acctlogin";
     }
 
     @GetMapping("/adminLogin")
-    public Object showAdminLogin(Model model) {
+    public Object showAdminLogin(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
+        AuthenticatedNameModel.addNameIfAuthenticated(model, authentication);
         return "adminLogin";
     }
 
     @GetMapping("/signup")
-    public Object showSignupPage(Model model) {
+    public Object showSignupPage(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
+        AuthenticatedNameModel.addNameIfAuthenticated(model, authentication);
         return "signup";
     }
 
     @GetMapping("/platform")
     public Object showPlatformPage(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         AuthenticatedNameModel.addNameIfAuthenticated(model, authentication);
         return "platform";
     }
@@ -119,24 +128,29 @@ public class AppController {
 
     @GetMapping("/bugreport")
     public Object showBugreportPage(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         AuthenticatedNameModel.addNameIfAuthenticated(model, authentication);
         return "bugreport";
     }
 
     @GetMapping("/contactdevteam")
     public Object showContactdevteamPage(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         AuthenticatedNameModel.addNameIfAuthenticated(model, authentication);
         return "contactdevteam";
     }
 
     @GetMapping("/guide")
     public Object showGuidePage(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         AuthenticatedNameModel.addNameIfAuthenticated(model, authentication);
         return "guide";
     }
 
     @GetMapping("/logout")
-    public Object returnHomeAfterLogout(Model model) {
+    public Object returnHomeAfterLogout(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
+        AuthenticatedNameModel.addNameIfAuthenticated(model, authentication);
         return "/";
     }
 

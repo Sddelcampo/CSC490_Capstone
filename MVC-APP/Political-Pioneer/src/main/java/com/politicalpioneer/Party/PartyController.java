@@ -95,6 +95,7 @@ public class PartyController {
 
     @GetMapping("/createParty")
     public String createParty(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         boolean isAdmin = authentication != null && authentication.getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("admin"));
         boolean isOwner = authentication != null && authentication.getAuthorities().stream()
@@ -124,6 +125,7 @@ public class PartyController {
             @PathVariable("id") Long id,
             Model model,
             Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         Party party = partyService.getPartyById(id);
         User partyOwner = party.getUser();
         String lastName = partyOwner.getLastName();
@@ -185,6 +187,7 @@ public String joinParty(@PathVariable("id") Long id, Authentication authenticati
 
  @GetMapping("/partyManage") 
     public Object manageParty(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         User user = userService.getUserByUserName(authentication.getName());
         Long userId = user.getUserId();
         Optional<Party> partyResult = partyService.findPartyByUserId(userId);
@@ -237,6 +240,7 @@ public String joinParty(@PathVariable("id") Long id, Authentication authenticati
 
     @GetMapping("/createannouncement")
     public String createAnnouncementForm(Model model, Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         Party ownerParty = getOwnerParty(authentication);
         addAnnouncementFormAttributes(model, ownerParty, authentication);
         return "createannouncement";
@@ -248,6 +252,7 @@ public String joinParty(@PathVariable("id") Long id, Authentication authenticati
             @RequestParam(required = false) String description,
             Model model,
             Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         Party ownerParty = getOwnerParty(authentication);
         String normalizedTitle = title == null ? "" : title.trim();
         String normalizedDescription = description == null ? "" : description.trim();
@@ -276,6 +281,7 @@ public String joinParty(@PathVariable("id") Long id, Authentication authenticati
             @PathVariable Long announcementId,
             Model model,
             Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         Party ownerParty = getOwnerParty(authentication);
         Announcement announcement = getOwnedAnnouncement(announcementId, ownerParty);
         addAnnouncementFormAttributes(model, ownerParty, authentication);
@@ -292,6 +298,7 @@ public String joinParty(@PathVariable("id") Long id, Authentication authenticati
             @RequestParam(required = false) String description,
             Model model,
             Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         Party ownerParty = getOwnerParty(authentication);
         Announcement announcement = getOwnedAnnouncement(announcementId, ownerParty);
         String normalizedTitle = title == null ? "" : title.trim();
@@ -333,6 +340,7 @@ public String joinParty(@PathVariable("id") Long id, Authentication authenticati
             Model model,
             Party party,
             Authentication authentication) {
+        addNavigationRoleAttributes(model, authentication);
         boolean isOwner = authentication != null && authentication.getAuthorities().stream()
                 .anyMatch(authority -> authority.getAuthority().equals("owner"));
         boolean isUser = authentication != null && authentication.getAuthorities().stream()
@@ -429,6 +437,25 @@ public String joinParty(@PathVariable("id") Long id, Authentication authenticati
     private Party getOwnerParty(Authentication authentication) {
         User owner = userService.getUserByUserName(authentication.getName());
         return partyService.getPartyByUserId(owner.getUserId());
+    }
+
+    private void addNavigationRoleAttributes(Model model, Authentication authentication) {
+        boolean isAdmin = authentication != null && authentication.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("admin"));
+        boolean isOwner = authentication != null && authentication.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("owner"));
+        boolean isUser = authentication != null && authentication.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("user"));
+        boolean canCreateParty = false;
+        if (isOwner) {
+            User owner = userService.getUserByUserName(authentication.getName());
+            canCreateParty = !partyService.hasPartyByUserId(owner.getUserId());
+        }
+
+        model.addAttribute("isAdmin", isAdmin);
+        model.addAttribute("isOwner", isOwner);
+        model.addAttribute("isUser", isUser);
+        model.addAttribute("canCreateParty", canCreateParty);
     }
 
 
