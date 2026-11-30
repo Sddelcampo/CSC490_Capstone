@@ -85,20 +85,25 @@
              <a href="/account">My Account</a>
             </#if>
 
+
             <#if isUser!false>
-               <a href="/parties">Find Parties</a>
+               <a href="/search">Find Parties</a>
+            </#if>
+
+            <#if isUser!false || isOwner!false>
+               <a href="/forum">Forum</a>
             </#if>
 
               <a href="/resources">Resources</a>
-                <#if !(canCreateParty!false)>
+                <#if !(canCreateParty!false) && isOwner!false>
                     <a href="/createFP">Create Forum Post</a>
                 </#if>
-                <#if !(canCreateParty!false)>
+                <#if !(canCreateParty!false) && isOwner!false>
                      <a href="/partyManage">Manage Party</a>
                 </#if>
 
 
-            <#if canCreateParty!false>
+            <#if canCreateParty!false && isOwner!false>
               <a href="/createParty">Create Party</a> 
             </#if>
                   
