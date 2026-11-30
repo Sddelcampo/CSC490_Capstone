@@ -62,59 +62,50 @@ public class PartyService {
 
     
     public List<Party> getPartiesDefault(Long userID, double lng, double lat, double radius) {
-        User user = userRepository.findById(userID).orElse(null);
+        User user = userRepository.findById(userID)
+            .orElseThrow(() -> new ResourceNotFoundException("User not found"));
         List<PartyDistance> partiesDistance = partyRepo.findByLocationWithin(lng, lat, radius);
         if (partiesDistance.isEmpty()) {
-            throw new ResourceNotFoundException("No parties found");
+            return List.of();
         }
-        else {
-            // Sort the parties based on alignment difference and their index in the list
-            partiesDistance.sort((p1, p2) -> {
-                Party party1 = partyRepo.findById(p1.getPartyId()).orElse(null);
-                Party party2 = partyRepo.findById(p2.getPartyId()).orElse(null);
-                float p1Weight = (float) ((party1.getPartyAlignment().getAlignmentDifference(user.getUserAlignment()) / 175.0) * 0.40) + 
-                                 (float) ((p1.getDistanceMeters() / radius) * 0.60);
-                float p2Weight = (float) ((party2.getPartyAlignment().getAlignmentDifference(user.getUserAlignment()) / 175.0) * 0.40) +
-                                 (float) ((p2.getDistanceMeters() / radius) * 0.60);
-                return Float.compare(p1Weight, p2Weight);
-            });
-            return partiesDistance.stream().map(partyDistance -> {
-                Party party = partyRepo.findById(partyDistance.getPartyId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Party not found"));
-                return party;
-            }).toList();
-            /*return partiesDistance;*/
-        }
+        // Sort the parties based on alignment difference and their index in the list
+        partiesDistance.sort((p1, p2) -> {
+            Party party1 = partyRepo.findById(p1.getPartyId()).orElse(null);
+            Party party2 = partyRepo.findById(p2.getPartyId()).orElse(null);
+            float p1Weight = (float) ((party1.getPartyAlignment().getAlignmentDifference(user.getUserAlignment()) / 175.0) * 0.40) +
+                             (float) ((p1.getDistanceMeters() / radius) * 0.60);
+            float p2Weight = (float) ((party2.getPartyAlignment().getAlignmentDifference(user.getUserAlignment()) / 175.0) * 0.40) +
+                             (float) ((p2.getDistanceMeters() / radius) * 0.60);
+            return Float.compare(p1Weight, p2Weight);
+        });
+        return partiesDistance.stream().map(partyDistance -> {
+            Party party = partyRepo.findById(partyDistance.getPartyId())
+                .orElseThrow(() -> new ResourceNotFoundException("Party not found"));
+            return party;
+        }).toList();
     }
     
 
     public List<Party> getPartiesByLocation(double lng, double lat, double radius) {
         List<PartyDistance> partiesDistance = partyRepo.findByLocationWithin(lng, lat, radius);
         if (partiesDistance.isEmpty()) {
-            throw new ResourceNotFoundException("No parties found");
+            return List.of();
         }
-        else {
-            return partiesDistance.stream().map(partyDistance -> {
-                Party party = partyRepo.findById(partyDistance.getPartyId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Party not found"));
-                return party;
-            }).toList();
-            /*return partiesDistance;*/
-        }
+        return partiesDistance.stream().map(partyDistance -> {
+            Party party = partyRepo.findById(partyDistance.getPartyId())
+                .orElseThrow(() -> new ResourceNotFoundException("Party not found"));
+            return party;
+        }).toList();
     }
 
     public List<Party> getPartiesByAlignment(Long userID) {
         User user = userRepository.findById(userID)
             .orElseThrow(() -> new ResourceNotFoundException("User not found"));
         List<Party> parties = getAllParties();
-        if (parties.isEmpty()) {
-            throw new ResourceNotFoundException("No parties found");
-        }
-        else {
-            parties.sort((p1, p2) -> {
-                return Float.compare(p1.getPartyAlignment().getAlignmentDifference(user.getUserAlignment()), 
-                                     p2.getPartyAlignment().getAlignmentDifference(user.getUserAlignment()));
-            });
+        if (parties.size() > 1) {
+            parties.sort((p1, p2) -> Float.compare(
+                    p1.getPartyAlignment().getAlignmentDifference(user.getUserAlignment()),
+                    p2.getPartyAlignment().getAlignmentDifference(user.getUserAlignment())));
         }
         return parties;
     }
