@@ -1,7 +1,7 @@
 <!-- 
  CSC 490: The Political Pioneer
  guide.ftlh 
- Last updated: October 5, 2026
+ Last updated: November 28, 2026
 
  Description: Informational page explaining how to navigate the site.
 -->
@@ -10,9 +10,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>The Political Pioneer — Site Guide</title>
+<title>The Political Pioneer — Guide</title>
 <link rel="stylesheet" type="text/css" href="/css/styles.css">
 </head>
+
 <body class="page-dashboard page-portal">
 
   <div class="grid">
@@ -29,7 +30,6 @@
       <h2>Account &amp; Site Info</h2>
       <div class="body">
         <div class="account-block">
-          <div class="avatar-circle">&#128100;</div>
           <div>
             <#if Session.SPRING_SECURITY_CONTEXT??>
               <p class="welcome-text">Welcome, ${name !"Guest!"}</p>
@@ -37,13 +37,12 @@
               <p class="welcome-text">Welcome, Guest!</p>
             </#if>
             <div class="account-links">
-              <!-- <a href="/acctlogin">Log In</a> Might be useless if we start at the login page-->
-               <#if Session.SPRING_SECURITY_CONTEXT??>
+              <#if Session.SPRING_SECURITY_CONTEXT??>
               <a href="/logout">Log Out</a>
               <a href="/account">My Account</a>
               <#else>
               <a href="/acctlogin">Log In</a>
-              
+                <a href="/signup">Sign Up</a>
               </#if>
             </div>
           </div>
@@ -51,17 +50,11 @@
         <nav>
           <a href="/home">Home</a>
           <a href="/aboutus">About Us</a>
-          <a href="/guide" class="Active">Guide</a>
-          <!-- <a href="#">Settings</a> Unsure if settings may be necessary for the project-->
-          <a href="/contactdevteam">Report a Concern</a>
+          <a href="/guide" class="active">Guide</a>
         </nav>
         <div class="info-text">
           <p style="margin-top:0;">The Political Pioneer is an independent, nonpartisan platform for
             third-party organizing and voter engagement.</p>
-          <ul>
-            <li><a href="/bugreport">Report a Bug</a> — something broken? tell us</li>
-            <li><a href="/contactdevteam">Contact the Dev Team</a> — feedback &amp; feature requests</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -74,40 +67,53 @@
           <div class="logo">TP2 <span>Portal</span></div>
           <nav class="tabs">
             <a href="/home">Home</a>
-            <a href="/account">My Account</a>
-            <a href="/platform">Platforms</a>
+            <#if Session.SPRING_SECURITY_CONTEXT??>
+              <a href="/account">My Account</a>
+            </#if>
+
+            <#if !isUser!false>
+              <a href="/search">Find Parties</a>
+            </#if>
+
+            <#if !(isAdmin!false) && !isUser!false>
+                <a href="/forum">Forum</a>
+            </#if>
+
             <a href="/resources">Resources</a>
-            <!--<a href="#">Collaborate</a> might remove as it could be merged with /account or /events-->
-            <a href="/events">Events</a>
-            <#if isOwner!false><a href="/createFP">Create Forum Post</a></#if>
-            <!--<a href="#">Voter Tools</a> may remove as it can be merged with resources-->
-      
+
+            <#if isOwner!false>
+              <a href="/createFP">Create Forum Post</a>
+            </#if>
+            
+            <#if isOwner!false>
+              <a href="/partyManage">Manage Party</a>
+            </#if>
+            
+            <#if isAdmin!false>
+              <a href="/admin">Admin Dashboard</a>
+              <a href="/createAdmin">Create Admin</a>
+            </#if>
+            
+            <#if isOwner!false>
+              <a href="/createParty">Create Party</a>
+            </#if>
           </nav>
-          <div class="search">
-            <input type="text" placeholder="Search parties, platforms, issues...">
-            <button>Search</button>
-          </div>
         </div>
 
-        <div class="breadcrumb">Guide</div>
+        <div class="breadcrumb">Home > Guide</div>
 
         <div class="content-area">
-
           <div class="module">
             <h2>Site Guide</h2>
             <div class="module-body">
               <p style="margin-top:0;">Here's how to get around The Political Pioneer:</p>
               <ul>
-                <li><b>Home</b> — a general, public overview of recent activity across parties and
-                  users. No account required.</li>
-                <li><b>Platforms</b> — browse and search every independent party registered on the
-                  platform.</li>
-                <li><b>Resources</b> — voter tools, organizing tools, and guides, including the
-                  Political Questionnaire.</li>
-                <li><b>Events</b> — upcoming town halls, voter drives, and workshops posted by
-                  parties.</li>
-                <li><b>My Account</b> — your personal dashboard: your posts, affiliated parties, and
-                  recent activity. Requires logging in.</li>
+                <li><b>Home</b> — Here you are able to find information on the platform and its features.</li>
+                <li><b>My Account</b> — Adjust your profile settings and manage your account information.</li>
+                <li><b>Find Parties</b> — Search for parties by name or location.</li>
+                <li><b>Forum</b> — Once you find a party, you can participate in discussions and share your thoughts.</li>
+                <li><b>Resources</b> — voter tools, organizing tools, and guides, including the Political Questionnaire.</li>
+                <li><b>Events</b> — upcoming town halls, voter drives, and workshops posted by parties.</li>
               </ul>
             </div>
           </div>
@@ -115,32 +121,20 @@
           <div class="module gold">
             <h2>Account &amp; Site Info Panel</h2>
             <div class="module-body">
-              <p style="margin-top:0;">The panel in the bottom-left corner of every page gives you
+              <p style="margin-top:0; margin-bottom: 0;">The panel in the bottom-left corner of every page gives you
                 quick access to your account, the site nav (Home, About Us, Guide, Settings, Report a
                 Concern), and links to report a bug or contact the dev team.</p>
             </div>
           </div>
 
-          <div class="module red">
-            <h2>Need More Help?</h2>
-            <div class="module-body">
-              <p style="margin-top:0;">If something isn't working the way you expect, you can
-                <a href="/report-bug">report a bug</a> or <a href="/contact">contact the dev team</a>
-                directly.</p>
-            </div>
-          </div>
-
         </div>
+      </div>
 
-        <div class="footer">
-          The Political Pioneer &mdash; a home for independent political organizing &middot;
-          <a href="/aboutus">About Us</a> &middot; <a href="#">Terms</a> &middot; <a href="/contactdevteam">Contact</a>
-        </div>
-
+      <div class="footer">
+        The Political Pioneer &mdash; a home for independent political organizing &middot;
+        <a href="/aboutus">About Us</a> &middot; <a href="/adminLogin"> Admin Login</a>
       </div>
     </div>
-
   </div>
-
 </body>
 </html>

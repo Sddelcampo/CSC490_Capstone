@@ -49,7 +49,6 @@
       <h2>Account &amp; Site Info</h2>
       <div class="body">
         <div class="account-block">
-          <div class="avatar-circle">&#128100;</div>
           <div>
             <#if Session.SPRING_SECURITY_CONTEXT??>
               <p class="welcome-text">Welcome, ${name !"Guest!"}</p>
@@ -66,15 +65,10 @@
           <a href="/home">Home</a>
           <a href="/aboutus">About Us</a>
           <a href="/guide">Guide</a>
-          <a href="/contactdevteam">Report a Concern</a>
         </nav>
         <div class="info-text">
           <p style="margin-top:0;">The Political Pioneer is an independent, nonpartisan platform for
              third-party organizing and voter engagement.</p>
-          <ul>
-            <li><a href="/bugreport">Report a Bug</a> — something broken? tell us</li>
-            <li><a href="/contactdevteam">Contact the Dev Team</a> — feedback &amp; feature requests</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -189,9 +183,8 @@
 
         <div class="footer">
           The Political Pioneer &mdash; a home for independent political organizing &middot;
-          <a href="/aboutus">About Us</a> &middot; <a href="#">Terms</a> &middot; <a href="/contactdevteam">Contact</a>
+          <a href="/aboutus">About Us</a> &middot; <a href="/adminLogin"> Admin Login</a>
         </div>
-
       </div>
     </div>
 

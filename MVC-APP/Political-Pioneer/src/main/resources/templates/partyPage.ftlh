@@ -21,7 +21,6 @@
                 <h2 class="box-header">Account &amp; Site Info</h2>
 
                 <div class="user-row">
-                    <div class="avatar-circle">&#128100;</div>
                     <div>
                         <#if Session.SPRING_SECURITY_CONTEXT??>
                           <p class="welcome-text">Welcome, ${name !"Guest!"}</p>
@@ -39,7 +38,6 @@
                     <a href="/">Home</a>
                     <a href="/about">About Us</a>
                     <a href="/guide">Guide</a>
-                    <a href="/report">Report a Concern</a>
                 </nav>
 
                 <div class="side-about">
@@ -47,13 +45,6 @@
                         The Political Pioneer is an independent, nonpartisan platform for
                         third-party organizing and voter engagement.
                     </p>
-                    <ul>
-                        <li><a href="/bug">Report a Bug</a> — something broken? tell us</li>
-                        <li>
-                            <a href="/contact">Contact the Dev Team</a> — feedback &amp;
-                            feature requests
-                        </li>
-                    </ul>
                 </div>
             </div>
         </aside>
@@ -74,14 +65,13 @@
                 </nav>
             </header>
 
-            <div class="breadcrumb">Home &gt; Find Parties &gt; Green Valley Civic Alliance</div>
+            <div class="breadcrumb">Find Parties &gt; Green Valley Civic Alliance</div>
 
             <!-- ========== ONE COLUMN (no side columns on this page) ========== -->
             <div class="content">
                 <main class="center-column">
                     <!-- Counts -->
                     <div class="stats-bar">
-                        <span>Members: <strong>34</strong></span>
                         <span>Forum posts:
                             <strong><#if canViewForumPosts!false>${forumPostCount!0}<#else>Members only</#if></strong>
                         </span>
@@ -186,11 +176,10 @@
                 </main>
             </div>
 
-            <footer class="footer">
-                The Political Pioneer — a home for independent political organizing ·
-                <a href="/about">About Us</a> · <a href="/terms">Terms</a> ·
-                <a href="/contact">Contact</a>
-            </footer>
+        <div class="footer">
+          The Political Pioneer &mdash; a home for independent political organizing &middot;
+          <a href="/aboutus">About Us</a> &middot; <a href="/adminLogin"> Admin Login</a>
+        </div>
         </div>
     </div>
 </body>

@@ -1,9 +1,9 @@
 <!-- 
  CSC 490: The Political Pioneer
- acctlogin.ftlh 
- Last updated: October 5, 2026
+ adminLogin.ftlh 
+ Last updated: November 28, 2026
  
- Description: Standalone login page. Deliberately outside the 2x2 quadrant grid, since
+ Description: Standalone login page for administrators. Deliberately outside the 2x2 quadrant grid, since
  the account/nav shell assumes a session that doesn't exist yet at this point.
  Field order: username, password, "Create an Account" link, then the Sign In button.
 -->
@@ -36,10 +36,6 @@
         <div class="form-field">
           <label for="password">Password</label>
           <input type="password" id="password" name="password" required>
-        </div>
-
-        <div class="divider-link">
-          Don't have an account? <a href="/signup">Create an Account</a>
         </div>
 
         <div class="form-actions">

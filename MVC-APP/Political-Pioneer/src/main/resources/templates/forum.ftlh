@@ -2,7 +2,7 @@
 <!--
  CSC 490: The Political Pioneer
  forum.ftlh
- Last updated: November 9, 2026
+ Last updated: November 29, 2026
 
   Description: Lists visible forum posts from parties the signed-in user belongs to or owns.
   Owners can create posts and edit their own.
@@ -39,28 +39,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>The Political Pioneer — Party Forum</title>
-  <link rel="stylesheet" type="text/css" href="/css/styles.css">
+<title>The Political Pioneer — Forum</title>
+<link rel="stylesheet" type="text/css" href="/css/styles.css">
 </head>
 <body class="page-dashboard page-portal">
 
-  <!-- Creates a grid class to ensure we can split quadrants for logo, navigation, and the portal -->
   <div class="grid">
 
-    <!-- Top Left Quadrant: Logo Implementation -->
+    <!-- Top Left Quadrant: Logo -->
     <div class="quadrant q-logo">
       <a href="/">
-        <!-- The Political Pioneer Logo: Created by Sebastian Del Campo -->
-        <img src="/images/deSebastian_TPP_Logo.png" alt="The Political Pioneer Logo">
+        <img src="images/deSebastian_TPP_Logo.png" alt="The Political Pioneer Logo">
       </a>
     </div>
 
-    <!-- Bottom Left Quadrant: Account, general info, & site navigation links -->
+    <!-- Bottom Left Quadrant: Account, general info, & site navigation -->
     <div class="quadrant q-side">
       <h2>Account &amp; Site Info</h2>
       <div class="body">
-        <div class="account-block">
-          <div class="avatar-circle">&#128100;</div>
+         <div class="account-block">
           <div>
             <#if Session.SPRING_SECURITY_CONTEXT??>
               <p class="welcome-text">Welcome, ${name !"Guest!"}</p>
@@ -68,8 +65,13 @@
               <p class="welcome-text">Welcome, Guest!</p>
             </#if>
             <div class="account-links">
-              <a href="/acctlogin">Log Out</a>
+              <#if Session.SPRING_SECURITY_CONTEXT??>
+              <a href="/logout">Log Out</a>
               <a href="/account">My Account</a>
+              <#else>
+              <a href="/acctlogin">Log In</a>
+                <a href="/signup">Sign Up</a>
+              </#if>
             </div>
           </div>
         </div>
@@ -77,20 +79,15 @@
           <a href="/home">Home</a>
           <a href="/aboutus">About Us</a>
           <a href="/guide">Guide</a>
-          <a href="/contactdevteam">Report a Concern</a>
         </nav>
         <div class="info-text">
           <p style="margin-top:0;">The Political Pioneer is an independent, nonpartisan platform for
-             third-party organizing and voter engagement.</p>
-          <ul>
-            <li><a href="/bugreport">Report a Bug</a> — something broken? tell us</li>
-            <li><a href="/contactdevteam">Contact the Dev Team</a> — feedback &amp; feature requests</li>
-          </ul>
+            third-party organizing and voter engagement.</p>
         </div>
       </div>
     </div>
 
-    <!-- Right Quadrant: The Political Pioneer Portal (TP2 Portal) -->
+    <!-- Right Quadrant: main portal content -->
     <div class="quadrant q-portal">
       <div class="body">
 
@@ -98,7 +95,6 @@
           <div class="logo">TP2 <span>Portal</span></div>
           <nav class="tabs">
             <a href="/home">Home</a>
-
             <#if Session.SPRING_SECURITY_CONTEXT??>
               <a href="/account">My Account</a>
             </#if>
@@ -106,20 +102,27 @@
             <#if isUser!false>
               <a href="/search">Find Parties</a>
             </#if>
-            <a href="/forum" class="active">Forum</a>
+
+            <#if !(isAdmin!false) && isUser!false>
+                <a href="/forum" class="active">Forum</a>
+            </#if>
+
             <a href="/resources">Resources</a>
 
             <#if isOwner!false>
               <a href="/createFP">Create Forum Post</a>
+            </#if>
+            
+            <#if isOwner!false>
               <a href="/partyManage">Manage Party</a>
             </#if>
-
+            
             <#if isAdmin!false>
               <a href="/admin">Admin Dashboard</a>
               <a href="/createAdmin">Create Admin</a>
             </#if>
-
-            <#if canCreateParty!false>
+            
+            <#if isOwner!false>
               <a href="/createParty">Create Party</a>
             </#if>
           </nav>
@@ -202,8 +205,8 @@
         </div>
 
         <div class="footer">
-          The Political Pioneer &mdash; a home for independent political organizing &middot;
-          <a href="/aboutus">About Us</a> &middot; <a href="#">Terms</a> &middot; <a href="/contactdevteam">Contact</a>
+        The Political Pioneer &mdash; a home for independent political organizing &middot;
+        <a href="/aboutus">About Us</a> &middot; <a href="/adminLogin"> Admin Login</a>
         </div>
 
       </div>

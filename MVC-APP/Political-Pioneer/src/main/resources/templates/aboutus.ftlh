@@ -1,7 +1,7 @@
 <!-- 
  CSC 490: The Political Pioneer
  aboutus.ftlh 
- Last Updated: October 5, 2026
+ Last Updated: November 27, 2026
 
  Description: This page contains information on what this project is about.
 -->
@@ -29,7 +29,6 @@
       <h2>Account &amp; Site Info</h2>
       <div class="body">
         <div class="account-block">
-          <div class="avatar-circle">&#128100;</div>
           <div>
             <#if Session.SPRING_SECURITY_CONTEXT??>
               <p class="welcome-text">Welcome, ${name !"Guest!"}</p>
@@ -37,7 +36,6 @@
               <p class="welcome-text">Welcome, Guest!</p>
             </#if>
             <div class="account-links">
-              <!-- <a href="/acctlogin">Log In</a> Might be useless if we start at the login page-->
               <#if Session.SPRING_SECURITY_CONTEXT??>
               <a href="/logout">Log Out</a>
               <a href="/account">My Account</a>
@@ -52,16 +50,10 @@
           <a href="/home">Home</a>
           <a href="/aboutus" class="active">About Us</a>
           <a href="/guide">Guide</a>
-          <!-- <a href="#">Settings</a> Unsure if settings may be necessary for the project-->
-          <a href="/contactdevteam">Report a Concern</a>
         </nav>
         <div class="info-text">
           <p style="margin-top:0;">The Political Pioneer is an independent, nonpartisan platform for
             third-party organizing and voter engagement.</p>
-          <ul>
-            <li><a href="/bugreport">Report a Bug</a> — something broken? tell us</li>
-            <li><a href="/contactdevteam">Contact the Dev Team</a> — feedback &amp; feature requests</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -77,30 +69,37 @@
             <#if Session.SPRING_SECURITY_CONTEXT??>
               <a href="/account">My Account</a>
             </#if>
+
             <#if isUser!false>
               <a href="/search">Find Parties</a>
             </#if>
+
+            <#if !(isAdmin!false) && isUser!false>
+                <a href="/forum">Forum</a>
+            </#if>
+
             <a href="/resources">Resources</a>
-            <a href="/events">Events</a>
-            <#if isOwner!false><a href="/createFP">Create Forum Post</a></#if>
+
+            <#if isOwner!false>
+              <a href="/createFP">Create Forum Post</a>
+            </#if>
+            
             <#if isOwner!false>
               <a href="/partyManage">Manage Party</a>
             </#if>
+            
             <#if isAdmin!false>
               <a href="/admin">Admin Dashboard</a>
               <a href="/createAdmin">Create Admin</a>
             </#if>
+            
             <#if isOwner!false>
               <a href="/createParty">Create Party</a>
             </#if>
           </nav>
-          <div class="search">
-            <input type="text" placeholder="Search parties, platforms, issues...">
-            <button>Search</button>
-          </div>
         </div>
 
-        <div class="breadcrumb">About Us</div>
+        <div class="breadcrumb">Home > About Us</div>
 
         <div class="content-area">
 
@@ -142,13 +141,10 @@
 
         <div class="footer">
           The Political Pioneer &mdash; a home for independent political organizing &middot;
-          <a href="/aboutus" class="active">About Us</a> &middot; <a href="#">Terms</a> &middot; <a href="/contactdevteam">Contact</a>
+          <a href="/aboutus">About Us</a> &middot; <a href="/adminLogin"> Admin Login</a>
         </div>
-
       </div>
     </div>
-
   </div>
-
 </body>
 </html>
