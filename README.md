@@ -10,7 +10,7 @@ and voter information pages. It was developed as a senior capstone project.
 
 ## Demo Video
 
-[![Watch the Political Pioneer demo on YouTube](https://img.youtube.com/vi/BAgR1O-N_qw/0.jpg)](https://youtu.be/BAgR1O-N_qw)
+[![Watch the Political Pioneer demo on YouTube](https://img.youtube.com/vi/wr1__DpHSO8/0.jpg)](https://youtu.be/wr1__DpHSO8)
 
 
 ## Features
