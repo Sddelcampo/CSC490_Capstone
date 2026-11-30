@@ -58,6 +58,7 @@
 
 
       </nav>
+     
     </header>
 
     <div class="breadcrumb"><a href="/">Home</a> &gt; <a href="/admin">Admin</a> &gt; Users &amp; Owners</div>
@@ -76,18 +77,7 @@
             <span>Party Owners</span>
             <span class="box-header-count">4 accounts</span>
           </h2>
-          <form class="toolbar" action="/admin/accounts" method="get">
-            <input type="hidden" name="type" value="owner">
-            <label for="owner-search">Search:</label>
-            <input type="search" id="owner-search" name="q" placeholder="Username, email or party">
-            <label for="owner-sort">Sort by:</label>
-            <select id="owner-sort" name="sort">
-            
-              <option>Username (A–Z)</option>
-            </select>
-            <button type="submit" class="gray-button">Filter</button>
-            <span class="toolbar-count">Showing 4 of 4 owners</span>
-          </form>
+         
           <div class="table-scroll">
             <table class="data-table admin-table">
               <caption class="visually-hidden">Party owner accounts</caption>
@@ -144,17 +134,7 @@
             <span>Users</span>
             <span class="box-header-count">6 accounts</span>
           </h2>
-          <form class="toolbar" action="/admin/accounts" method="get">
-            <input type="hidden" name="type" value="user">
-            <label for="user-search">Search:</label>
-            <input type="search" id="user-search" name="q" placeholder="Username or email">
-            <label for="user-sort">Sort by:</label>
-            <select id="user-sort" name="sort">
-              <option>Username (A–Z)</option>
-            </select>
-            <button type="submit" class="gray-button">Filter</button>
-            <span class="toolbar-count">Showing 6 of 6 users</span>
-          </form>
+         
           <div class="table-scroll">
             <table class="data-table admin-table">
               <caption class="visually-hidden">User accounts</caption>

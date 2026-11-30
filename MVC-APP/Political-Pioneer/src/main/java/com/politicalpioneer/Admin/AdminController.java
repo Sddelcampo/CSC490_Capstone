@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.politicalpioneer.AuthenticatedNameModel;
-import com.politicalpioneer.ForumPost.ForumPost;
 import com.politicalpioneer.Party.Party;
 import com.politicalpioneer.Party.PartyService;
 import com.politicalpioneer.User.User;
